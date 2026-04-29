@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# 虚拟环境
+venv/
+env/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Claude Code
+.claude/
+
+# 日志和数据库
+*.log
+debug.log
+*.db
+*.sqlite3
+
+# 备份文件
+*.bak
+
+# 运行时数据（用户上传的文档、索引、缓存）
+data/
+faiss_index/
+kg_cache/
+evaluation_reports/
+*.pdf
+*.png
+*.jpg
+*.jpeg
+
+# Gradio
+.gradio/
+
+# 测试数据模板（用户自定义）
+test_data_custom.json

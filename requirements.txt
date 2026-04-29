@@ -1,0 +1,42 @@
+# ========== LangChain 生态 ==========
+langchain>=0.1.0
+langchain-community>=0.0.20
+langchain-text-splitters
+langchain-huggingface
+langchain-ollama>=0.1.0
+
+# ========== 向量数据库 & 检索 ==========
+faiss-cpu>=1.7.4
+sentence-transformers>=2.2.0
+
+# ========== Web UI ==========
+gradio>=4.0.0
+
+# ========== LLM & API ==========
+requests>=2.28.0
+
+# ========== 图数据库 ==========
+neo4j>=5.0.0
+
+# ========== PDF 处理 ==========
+pypdf>=3.0.0
+pdf2image
+Pillow
+
+# ========== OCR（可选，扫描版 PDF 需要） ==========
+# 安装 PaddleOCR 前需先安装 paddlepaddle 或 paddlepaddle-gpu
+# CPU: pip install paddlepaddle
+# GPU: pip install paddlepaddle-gpu
+paddleocr
+
+# ========== Office 文档处理 ==========
+python-docx
+pandas
+openpyxl
+
+# ========== 评估（可选） ==========
+# ragas
+# langchain-ollama  # RAGAS 评估所需的 LLM 包装器
+
+# ========== 其他工具库 ==========
+numpy

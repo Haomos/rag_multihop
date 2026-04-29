@@ -1,0 +1,46 @@
+{
+  "description": "RAG 评估测试数据 - 示例",
+  "usage": "请根据你的知识库内容修改问题和标准答案",
+  "samples": [
+    {
+      "question": "什么是 RAG？它有什么优势？",
+      "ground_truth": "RAG（Retrieval-Augmented Generation）是检索增强生成技术，通过检索外部知识库来增强 LLM 的回答能力。优势包括：1) 无需微调，成本低；2) 知识可实时更新；3) 答案可溯源；4) 减少幻觉问题。"
+    },
+    {
+      "question": "向量检索和关键词检索有什么区别？",
+      "ground_truth": "向量检索基于语义相似度，能理解同义词和近义表达；关键词检索基于精确匹配，无法理解语义。向量检索更适合自然语言问答场景。"
+    },
+    {
+      "question": "什么是 Embedding？",
+      "ground_truth": "Embedding（嵌入）是将离散的文本映射到连续的向量空间的技术。语义相似的文本在向量空间中距离更近，这使得可以通过向量相似度来进行语义检索。"
+    },
+    {
+      "question": "Rerank 的作用是什么？为什么需要它？",
+      "ground_truth": "Rerank 是对向量检索结果的重排序过程。向量检索使用 Bi-Encoder 分别编码 query 和 doc，速度块但精度有限；Rerank 使用 CrossEncoder 将 query-doc 一起编码，精度更高但速度慢，适合对少量候选文档进行精排。"
+    },
+    {
+      "question": "知识图谱在 RAG 中有什么作用？",
+      "ground_truth": "知识图谱可以补充向量检索的不足。向量检索擅长模糊语义匹配，知识图谱擅长结构化关系推理和多跳查询。例如'张三的导师的学生是谁'这类关系问题，知识图谱更有效。"
+    },
+    {
+      "question": "什么是幻觉（Hallucination）？RAG 如何减少幻觉？",
+      "ground_truth": "幻觉是指 LLM 生成看似合理但实际上是错误或虚构的内容。RAG 通过提供真实文档作为上下文，让 LLM 基于事实回答，并支持答案溯源，从而减少幻觉。"
+    },
+    {
+      "question": "如何选择合适的 Chunk Size？",
+      "ground_truth": "Chunk Size 需要权衡：太小会导致语义不完整，太大会导致语义模糊。一般建议：通用文档 500-1000 字符，技术文档 1000-1500 字符，问答对 200-500 字符。同时需要设置适当的 Overlap 避免边界信息丢失。"
+    },
+    {
+      "question": "FAISS 和 Milvus 有什么区别？",
+      "ground_truth": "FAISS 是 Meta 开发的向量检索库，轻量级，适合本地开发和中小规模数据；Milvus 是分布式向量数据库，支持十亿级数据，适合生产环境大规模部署。"
+    },
+    {
+      "question": "多跳推理是什么？什么时候需要？",
+      "ground_truth": "多跳推理是指通过多轮检索来回答复杂问题。例如'张三父亲的儿子是谁'需要先检索'张三的父亲'，再检索'他的儿子'。当单次检索信息不足时需要多跳推理。"
+    },
+    {
+      "question": "如何评估 RAG 系统的效果？",
+      "ground_truth": "RAG 系统评估主要有四个维度：1) Faithfulness - 答案是否忠于文档；2) Answer Relevance - 答案是否回答了问题；3) Context Precision - 检索的文档是否都相关；4) Context Recall - 相关文档是否都被检索到。常用评估框架有 RAGAS。"
+    }
+  ]
+}
